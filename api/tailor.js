@@ -56,7 +56,7 @@ const SYS_REFINE = `You improve a tailored resume JSON. You receive the MASTER R
 For each missing keyword: if the master resume supports it (same skill, possibly under another name), work the exact phrase naturally into the skills section and one fitting bullet. If the master resume does not support it, leave the resume unchanged for that keyword and add it to "unsupported_keywords".
 Never invent facts, numbers, employers, titles or dates. Keep everything else as it is. Return ONLY the complete resume JSON in the same shape as the current one.`;
 
-const models = ['anthropic/claude-sonnet-4.6', 'anthropic/claude-haiku-4.5'];
+const models = ['anthropic/claude-sonnet-5.6', 'anthropic/claude-haiku-4.5'];
 const traffic = new Map();
 
 // Per warm instance only. Set a separate spending limit on the OpenRouter key.
