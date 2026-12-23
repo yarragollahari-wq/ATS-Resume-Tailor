@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#112d35">
+<title>ATS Resume Tailor</title>
+<link rel="stylesheet" href="styles.css">
+<style id="resumeCss"></style>
+<script defer src="resume.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M10 4q1 9 9 10-8 1-9 9-1-8-9-9 8-1 9-10ZM19 1v7m-3.5-3.5h7"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M6 2h8l6 6v12q0 2-2 2H6q-2 0-2-2V4q0-2 2-2ZM14 2v6h6M8 12h8M8 16h6"/></symbol>
+</svg>
+<header><div class="container bar">
+  <h1><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#89efcc" stroke="none"/><path d="M13 26H9V8h12l5 5v3M13 14h6m-6 4h4" stroke="#112d35"/><path d="M23 16Q24 22 30 23Q24 24 23 30Q22 24 16 23Q22 22 23 16" fill="#112d35" stroke="none"/></svg>ATS Resume Tailor</h1>
+  <button id="settingsBtn" aria-label="Settings" aria-haspopup="dialog" aria-controls="settingsBox" title="Settings">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.6 4 .6-2h3.6l.6 2 2 1.2 2.1-.5 1.9 3.2-1.5 1.6v2.9l1.6 1.8-1.8 3.2-2.3-.4-2 1.2-.6 2.8h-3.6l-.6-2.8-2-1.2-2.3.4-1.8-3.2 1.6-1.8V9.5L3.6 7.9l1.9-3.2 2.1.5Z"/><circle cx="12" cy="11.4" r="3.2"/></svg>
+  </button>
+</div></header>
+<main class="container layout">
+ <section id="inputs" aria-label="Resume inputs">
+  <div class="card">
+   <h2><span class="step">1</span><label for="master">Master resume</label></h2>
+   <label class="upload" id="drop">
+     <input type="file" id="file" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18A5 5 0 0 1 5 8a7 7 0 0 1 13.5 1A4.5 4.5 0 0 1 18 18M12 21V10m-4 4 4-4 4 4"/></svg>
+     <span><strong>Upload resume</strong><small>PDF, DOCX, TXT or MD</small></span>
+   </label>
+   <textarea id="master" maxlength="40000" placeholder="Or paste your full resume here…" aria-describedby="masterMsg"></textarea>
+   <div class="meta"><span id="masterMsg" role="status"></span><span id="masterCount"></span></div>
+  </div>
+  <div class="card">
+    <h2><span class="step">2</span><label for="jd">Job description</label></h2>
+    <textarea id="jd" maxlength="20000" placeholder="Paste the job description, including responsibilities and requirements…"></textarea>
+    <div class="meta"><span id="jdCount"></span></div>
+  </div>
+  <button class="primary" id="go"><svg aria-hidden="true"><use href="#spark"/></svg><span>Generate tailored resume</span></button>
+  <div id="status" role="status"></div>
+  <p class="privacy">Generating sends both texts to OpenRouter and the selected AI provider. Review your details before sharing.</p>
+ </section>
+ <section id="preview" aria-label="Resume preview" class="card empty" tabindex="-1">
+  <div class="toolbar">
+   <h2><svg aria-hidden="true"><use href="#doc"/></svg>Resume preview</h2>
+   <div class="actions">
+    <button id="btnPdf" disabled title="Print or save as PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>PDF</button>
+    <button id="btnDoc" disabled title="Download Word file"><svg aria-hidden="true"><use href="#doc"/></svg>Word</button>
+    <button id="btnTxt" disabled title="Copy plain text"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2"/></svg>Copy</button>
+   </div>
+  </div>
+  <div id="blank">
+   <svg class="illustration" viewBox="0 0 220 170" aria-hidden="true">
+    <ellipse cx="109" cy="148" rx="68" ry="6" fill="#dfe9e7"/>
+    <g transform="rotate(-12 105 84)"><rect x="55" y="24" width="87" height="115" rx="8" fill="#cbf3e5" stroke="#7dcab3"/></g>
+    <g transform="rotate(7 114 83)">
+     <rect x="69" y="19" width="94" height="122" rx="8" fill="#c3d6d2" opacity=".55"/>
+     <rect x="69" y="15" width="94" height="122" rx="8" fill="white" stroke="#a8bdbb"/>
+     <circle cx="93" cy="42" r="13" fill="#def5ed"/><circle cx="93" cy="39" r="4.5" fill="#37997d"/>
+     <path d="M85 51a8 8 0 0 1 16 0q-8 7-16 0" fill="#37997d"/>
+     <path d="M115 39h31M115 46h19M83 69h21M83 100h21" stroke="#31515b" stroke-width="4"/>
+     <path d="M83 79h65M83 86h47M83 110h65M83 117h40" stroke="#c8d6d8" stroke-width="3"/>
+    </g>
+    <circle cx="156" cy="120" r="23" fill="#057760" stroke="white" stroke-width="4"/>
+    <path d="m147 120 6 6 12-13" stroke="white" stroke-width="3"/>
+    <path d="M39 30q1 10 11 11-10 1-11 11-1-10-11-11 10-1 11-11M183 52q1 7 8 8-7 1-8 8-1-7-8-8 7-1 8-8" fill="#35ac88"/>
+   </svg>
+   <h3 id="blankTitle">Your tailored resume will appear here</h3>
+   <p id="blankText">Add your resume and a job description to get an editable draft and a keyword coverage report.</p>
+  </div>
+  <div id="result" hidden>
+    <div class="summary"><a id="reportLink" href="#scoreCard"></a><a href="#inputs">Edit inputs ↑</a></div>
+    <div id="editNote" role="status">Tap the resume to edit. Check dates, titles and numbers before sending.</div>
+    <article id="resume" contenteditable="true" spellcheck="true" aria-label="Editable tailored resume"></article>
+  </div>
+ </section>
+ <section class="card" id="scoreCard" hidden>
+   <h2>Keyword coverage <span id="scoreNum"></span></h2>
+   <p>Matches include aliases. Required keywords (*) count triple. This estimate can differ from an employer’s score.</p>
+   <h3>Found</h3><div class="chips" id="found"></div>
+   <h3>Missing</h3><div class="chips" id="missing"></div>
+   <h3>Not supported by your resume</h3><div class="chips" id="gaps"></div>
+   <h3>Screening requirements to verify</h3><ul id="knock"></ul>
+   <h3>Quality checks</h3><ul id="lint"></ul>
+   <div class="summary"><button id="rescore">Recheck edits</button><a href="#preview">Back to preview</a></div>
+   <div role="status" id="scoreMsg"></div>
+ </section>
+</main>
+<dialog id="settingsBox" aria-labelledby="settingsTitle">
+ <form id="settingsForm">
+  <div class="bar"><h2 id="settingsTitle">Settings</h2>
+   <button id="closeSettings" type="button" aria-label="Close settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  </div>
+  <label for="model">AI model</label>
+  <select id="model">
+    <option value="anthropic/claude-sonnet-4.6">Claude Sonnet 4.6</option>
+    <option value="anthropic/claude-haiku-4.5">Claude Haiku 4.5</option>
+  </select>
+  <p>This site uses a shared OpenRouter key. You don’t need to enter one.</p>
+  <label class="remember"><input type="checkbox" id="remember"> Remember my resume on this device</label>
+  <p>Turn this off and save to remove the stored copy from this browser.</p>
+  <button class="primary" id="saveSettings">Save settings</button>
+ </form>
+</dialog>
+</body>
+</html>
