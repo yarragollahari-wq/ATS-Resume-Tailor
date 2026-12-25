@@ -123,14 +123,51 @@ dialog select{margin:8px 0}
  button[aria-busy=true] svg{animation:pulse 1s infinite alternate}
  @keyframes pulse{to{opacity:.4;transform:scale(.7)}}
 }
-@page{size:A4;margin:.6in}
+@page{size:A4;margin:.7in}
 @media print{
  :root,body{background:white}
  header,#inputs,#scoreCard,.toolbar,.summary,#editNote,#blank,dialog{display:none!important}
  .layout,#preview,#result,#resume{display:block;width:auto;min-height:0;margin:0;padding:0;border:none;box-shadow:none;outline:none}
- #resume[contenteditable]{font-size:10.5pt;line-height:1.35}
+ #resume[contenteditable]{font-size:10.5pt;line-height:1.18}
  #resume h2,#resume .role{display:block;break-after:avoid;letter-spacing:normal}
  #resume li{break-inside:avoid}
 }
 
 #resume h1,#resume h2{display:block;letter-spacing:normal}
+#review{padding:clamp(15px,3vw,32px);font-size:15px}
+#review h3,#prep h3{font-size:15px;margin:20px 0 5px}
+#review p,#prep p{color:#435d65;margin:5px 0 12px}
+#review ul,#prep ol{margin:4px 0;padding-left:22px}
+#review li,#prep li{margin:5px 0}
+#review table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed;text-align:left}
+#review th,#review td{padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+#review th{background:#f0f7f6}
+#review th:last-child{width:95px}
+#review th:first-child{width:35%}
+#follow,#prep{border-top:1px solid var(--line);margin-top:22px}
+#follow label{display:block;font-weight:600;margin:15px 0 6px}
+#follow textarea{height:82px;min-height:65px;margin-top:5px}
+#follow .learnChoice{display:flex;gap:10px;align-items:center;min-height:44px;margin:0;cursor:pointer}
+.learnChoice input{width:20px;height:20px}
+#write{margin-top:20px}
+#writeStatus{padding-top:10px}
+#prep{padding-top:20px}
+#prep summary{cursor:pointer;padding:14px 0;color:var(--green);font-weight:700}
+#prep details{border-top:1px solid var(--line)}
+#resume .role{font-weight:normal}
+#fit{font-size:13px;padding:10px 18px;color:var(--sub)}
+#printMeasure{position:absolute;left:-12000px;top:0;width:calc(210mm - 1.4in);overflow-wrap:anywhere;visibility:hidden}
+#printMeasure h1,#printMeasure h2{display:block;letter-spacing:normal}
+#printMeasure .role{font-weight:normal!important}
+@media screen and (max-width:1050px) {
+ #review table,#review tbody,#review tr,#review td{display:block;width:100%}
+ #review thead{display:none}
+ #review tr{padding:10px 0;border-bottom:1px solid var(--line)}
+ #review td{display:grid;grid-template-columns:minmax(70px,31%) 1fr;gap:10px;border:0;padding:5px 0}
+ #review td:before{content:attr(data-label);font-weight:650;font-size:13px}
+ #review .chip{justify-self:start;align-self:start}
+}
+@media print{
+ #review,#fit,#printMeasure{display:none!important}
+ #preview:has(#result[hidden]){display:none!important}
+}

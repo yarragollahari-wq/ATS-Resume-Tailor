@@ -38,9 +38,9 @@
     <textarea id="jd" maxlength="20000" placeholder="Paste the job description, including responsibilities and requirements…"></textarea>
     <div class="meta"><span id="jdCount"></span></div>
   </div>
-  <button class="primary" id="go"><svg aria-hidden="true"><use href="#spark"/></svg><span>Generate tailored resume</span></button>
+  <button class="primary" id="go"><svg aria-hidden="true"><use href="#spark"/></svg><span>Analyze job match</span></button>
   <div id="status" role="status"></div>
-  <p class="privacy">Generating sends both texts to OpenRouter and the selected AI provider. Review your details before sharing.</p>
+  <p class="privacy">Analysis and writing send your inputs and any answers to OpenRouter and the selected AI provider. Review your details before sharing.</p>
  </section>
  <section id="preview" aria-label="Resume preview" class="card empty" tabindex="-1">
   <div class="toolbar">
@@ -68,17 +68,32 @@
     <path d="M39 30q1 10 11 11-10 1-11 11-1-10-11-11 10-1 11-11M183 52q1 7 8 8-7 1-8 8-1-7-8-8 7-1 8-8" fill="#35ac88"/>
    </svg>
    <h3 id="blankTitle">Your tailored resume will appear here</h3>
-   <p id="blankText">Add your resume and a job description to get an editable draft and a keyword coverage report.</p>
+   <p id="blankText">Review the job match first. Answer up to five questions before generating your resume.</p>
   </div>
+  <section id="review" hidden>
+    <button type="button" id="returnDraft" hidden>Back to existing draft</button>
+    <div id="analysis"></div>
+    <form id="follow">
+     <h3>Strengthen your resume</h3>
+     <p>Answer what you can. Skip unknown numbers or describe what changed instead.</p>
+     <div id="questions"></div>
+     <label for="extra">Other facts or corrections (optional)</label>
+     <textarea id="extra" maxlength="2500" placeholder="Add any relevant details you can verify…"></textarea>
+     <div id="learning"></div>
+     <button id="write" class="primary">Generate tailored resume</button>
+     <p role="status" id="writeStatus"></p>
+    </form>
+  </section>
   <div id="result" hidden>
-    <div class="summary"><a id="reportLink" href="#scoreCard"></a><a href="#inputs">Edit inputs ↑</a></div>
+    <div class="summary"><a id="reportLink" href="#scoreCard"></a><button id="revisit">Review answers</button><a href="#inputs">Edit inputs ↑</a></div>
     <div id="editNote" role="status">Tap the resume to edit. Check dates, titles and numbers before sending.</div>
+    <p id="fit" role="status"></p>
     <article id="resume" contenteditable="true" spellcheck="true" aria-label="Editable tailored resume"></article>
   </div>
  </section>
  <section class="card" id="scoreCard" hidden>
    <h2>Keyword coverage <span id="scoreNum"></span></h2>
-   <p>Matches include aliases. Required keywords (*) count triple. This estimate can differ from an employer’s score.</p>
+   <p>Matches include aliases and exclude the learning line. Required keywords (*) count triple. This estimate can differ from an employer’s score.</p>
    <h3>Found</h3><div class="chips" id="found"></div>
    <h3>Missing</h3><div class="chips" id="missing"></div>
    <h3>Not supported by your resume</h3><div class="chips" id="gaps"></div>
@@ -86,6 +101,7 @@
    <h3>Quality checks</h3><ul id="lint"></ul>
    <div class="summary"><button id="rescore">Recheck edits</button><a href="#preview">Back to preview</a></div>
    <div role="status" id="scoreMsg"></div>
+   <section id="prep"></section>
  </section>
 </main>
 <dialog id="settingsBox" aria-labelledby="settingsTitle">
